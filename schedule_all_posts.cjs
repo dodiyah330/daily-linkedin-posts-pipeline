@@ -85,6 +85,11 @@ async function clickNativelyShadow(page, finderFn, finderArg = null) {
           e.scrollIntoView({ block: 'center', inline: 'center' });
         }, el);
         await new Promise(r => setTimeout(r, 200));
+        await page.evaluate((e) => {
+          if (e.tagName === 'A') {
+            e.addEventListener('click', (event) => event.preventDefault(), { capture: true, once: true });
+          }
+        }, el);
         await el.click();
       } catch (clickErr) {
         console.log("Puppeteer native click failed, falling back to programmatic event sequence:", clickErr.message);
@@ -145,7 +150,7 @@ async function fillFieldShadow(page, selector, value) {
 }
 
 async function fillCaptionShadow(page, caption) {
-  const editorEl = await getElementShadow(page, '.ql-editor');
+  const editorEl = await getElementShadow(page, '.ql-editor, .ProseMirror');
   if (!editorEl) {
     console.log("fillCaption: editor element not found");
     return false;
@@ -192,15 +197,24 @@ async function fillCaptionShadow(page, caption) {
 }
 
 async function getEditorTextShadow(page) {
-  const editorEl = await getElementShadow(page, '.ql-editor');
+  const editorEl = await getElementShadow(page, '.ql-editor, .ProseMirror');
   if (!editorEl) return null;
   const text = await editorEl.evaluate((el) => (el.innerText || '').trim());
   await editorEl.dispose();
   return text;
 }
 
-async function fillTimeComboboxShadow(page, selector, value) {
-  const el = await getElementShadow(page, selector);
+async function fillTimeComboboxShadow(page, selector, value, applyWithEnter = true) {
+  let el = await getElementShadow(page, selector);
+  if (!el) {
+    const fallback = await page.evaluateHandle(() => {
+      const date = document.querySelector('input[placeholder*="mm/dd" i]');
+      if (!date) return null;
+      const inputs = [...document.querySelectorAll('input')];
+      return inputs[inputs.indexOf(date) + 1] || null;
+    });
+    el = fallback.asElement();
+  }
   if (!el) throw new Error(`Could not find combobox element to fill: ${selector}`);
   
   await page.evaluate((input) => {
@@ -214,6 +228,7 @@ async function fillTimeComboboxShadow(page, selector, value) {
   await new Promise(r => setTimeout(r, 500));
   await page.keyboard.type(value);
   console.log(`Typed ${value} into time combobox, waiting for suggestions...`);
+  if (!applyWithEnter) return;
   await new Promise(r => setTimeout(r, 1500));
   
   await page.keyboard.press('ArrowDown');
@@ -581,7 +596,7 @@ Save this prompt to use on your next idea.`
       await new Promise(r => setTimeout(r, 2000));
 
       console.log("Clicking 'Start a post'...");
-      const editorSelector = '.ql-editor';
+      const editorSelector = '.ql-editor, .ProseMirror';
       // Company admin only: open Create menu first if present
       const onCompanyAdmin = /linkedin\.com\/company\/.+\/admin/i.test(page.url());
       if (onCompanyAdmin) {
@@ -651,7 +666,7 @@ Save this prompt to use on your next idea.`
           await page.keyboard.press('Escape').catch(() => {});
           await new Promise(r => setTimeout(r, 1000));
           if (startAttempt === 4) {
-            throw new Error("Timeout waiting for shadow selector: .ql-editor");
+            throw new Error("Timeout waiting for shadow selector: .ql-editor, .ProseMirror");
           }
         }
       }
@@ -971,7 +986,57 @@ Save this prompt to use on your next idea.`
           await new Promise(r => setTimeout(r, 2500));
           clickedDoc = await clickNativelyShadow(page, findDocButton);
         }
-        if (!clickedDoc) throw new Error("Could not find 'Add a document' button");
+        if (!clickedDoc) {
+          // LinkedIn's current composer has Media / Event / Job, not "Add a document".
+          // Upload the 3 slide PNGs beside the PDF so the post still swipes.
+          const slideDir = path.dirname(post.assetPath);
+          const slidePaths = ['slide-01.png', 'slide-02.png', 'slide-03.png']
+            .map((name) => path.join(slideDir, name))
+            .filter((p) => fs.existsSync(p));
+          if (slidePaths.length < 2) {
+            throw new Error("Could not find 'Add a document' button or slide images");
+          }
+          console.log(`Uploading ${slidePaths.length} slide images via Media...`);
+          const clickedMedia = await clickNativelyShadow(page, (root) => {
+            return Array.from(root.querySelectorAll('button')).find((b) => {
+              const label = (b.getAttribute('aria-label') || '').trim();
+              return label === 'Media' || label === 'Add media' || label === 'Add a photo';
+            });
+          });
+          if (!clickedMedia) throw new Error("Could not find Media button");
+          await new Promise(r => setTimeout(r, 1500));
+          const imageInputHandle = await page.evaluateHandle(() => {
+            function findFileInput(root) {
+              const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT, null, false);
+              let node;
+              while (node = walker.nextNode()) {
+                if (node.tagName === 'INPUT' && node.type === 'file') return node;
+                if (node.shadowRoot) {
+                  const found = findFileInput(node.shadowRoot);
+                  if (found) return found;
+                }
+              }
+              return null;
+            }
+            return findFileInput(document.body);
+          });
+          const imageInput = imageInputHandle.asElement();
+          if (!imageInput) throw new Error("Could not find image file input");
+          await imageInput.evaluate((el) => { el.multiple = true; });
+          await imageInput.uploadFile(...slidePaths);
+          console.log("Slide images uploaded. Waiting for the editor...");
+          await new Promise(r => setTimeout(r, 5000));
+          const clickedImageNext = await clickNativelyShadowRetry(page, (root) => {
+            return Array.from(root.querySelectorAll('button')).find((b) => {
+              const txt = b.innerText ? b.innerText.trim() : '';
+              const visible = b.offsetWidth > 0 || b.offsetHeight > 0;
+              const disabled = b.disabled || b.getAttribute('aria-disabled') === 'true';
+              return (txt === 'Next' || txt === 'Done') && visible && !disabled;
+            });
+          });
+          if (!clickedImageNext) throw new Error("Could not click Next after slide upload");
+          await new Promise(r => setTimeout(r, 3000));
+        } else {
         await new Promise(r => setTimeout(r, 2000));
 
         const fileInputHandle = await page.evaluateHandle(() => {
@@ -1069,6 +1134,7 @@ Save this prompt to use on your next idea.`
         });
         if (!clickedDocDone) throw new Error("Could not click Done on Document uploader");
         await new Promise(r => setTimeout(r, 4000));
+        }
 
       } else if (post.type === 'infographic') {
         console.log("Handling Infographic image upload...");
@@ -1222,62 +1288,93 @@ Save this prompt to use on your next idea.`
         await new Promise(r => setTimeout(r, 6000));
       } else {
       console.log("Opening Schedule Settings...");
-      const clickedScheduleIcon = await clickNativelyShadow(page, (root) => {
-        const modal = root.querySelector('.share-box, .artdeco-modal, [role="dialog"]');
-        const container = modal || root;
-        const buttons = Array.from(container.querySelectorAll('button'));
-        // Company page composer uses an explicit "Schedule post" button
-        const byText = buttons.find(b => {
-          const t = (b.innerText || '').trim().toLowerCase();
-          const label = (b.getAttribute('aria-label') || '').toLowerCase();
-          return t === 'schedule post' || label === 'schedule post' ||
-            label.includes('schedule post') || (label.includes('schedule') && !label.includes('scheduled'));
-        });
-        if (byText) return byText;
-        const postBtn = buttons.find(b => b.innerText && b.innerText.trim() === 'Post');
-        if (postBtn && postBtn.previousElementSibling) {
-          return postBtn.previousElementSibling;
-        }
-        return buttons.find(b => b.ariaLabel && b.ariaLabel.includes('Schedule'));
-      });
-      if (!clickedScheduleIcon) throw new Error("Could not find or click Schedule post clock icon");
-      await new Promise(r => setTimeout(r, 3000));
-
-      // ========== SET DATE & TIME ==========
-      console.log(`Setting schedule: Date=${post.date}, Time=${post.time}`);
-      await fillFieldShadow(page, 'input[placeholder*="Date"], input[aria-label*="date"], input[id*="date"]', post.date);
-      
       let normalizedTime = post.time;
-      if (normalizedTime.startsWith('0')) {
-        normalizedTime = normalizedTime.substring(1);
-      }
-      await fillTimeComboboxShadow(page, 'input[placeholder*="Time"], input[aria-label*="time"], input[id*="time"], input[role="combobox"]', normalizedTime);
-
-      await page.screenshot({ path: `${prefix}_schedule_settings.png` });
-
-      // Click Next
-      console.log("Saving schedule settings (clicking Next)...");
-      const clickedNext = await clickNativelyShadow(page, (root) => {
-        return Array.from(root.querySelectorAll('button')).find(
-          b => b.innerText && b.innerText.trim() === 'Next'
-        );
-      });
-      if (!clickedNext) throw new Error("Could not click Next in schedule modal");
-      await new Promise(r => setTimeout(r, 3000));
-
+      if (normalizedTime.startsWith('0')) normalizedTime = normalizedTime.substring(1);
+      const scheduleResult = await page.evaluate(async (dateValue, timeValue) => {
+        const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+        const collect = (root, acc = []) => {
+          if (!root) return acc;
+          const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
+          let node;
+          while ((node = walker.nextNode())) {
+            acc.push(node);
+            if (node.shadowRoot) collect(node.shadowRoot, acc);
+          }
+          return acc;
+        };
+        const nodes = () => collect(document.body);
+        const clickLabel = (label) => {
+          const el = nodes().find((node) => {
+            const aria = (node.getAttribute('aria-label') || '').toLowerCase();
+            const text = (node.innerText || '').trim().toLowerCase();
+            return aria === label || text === label || aria.startsWith(label);
+          });
+          if (!el) return false;
+          if (el.tagName === 'A') {
+            el.addEventListener('click', (event) => event.preventDefault(), { capture: true, once: true });
+          }
+          el.click();
+          return true;
+        };
+        const setInput = (input, value) => {
+          input.focus();
+          input.value = value;
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+        };
+        const postBtn = nodes().find((node) => node.tagName === 'BUTTON' && (node.innerText || '').trim() === 'Post');
+        let opened = clickLabel('scheduled') || clickLabel('schedule for later');
+        if (!opened && postBtn) {
+          const pr = postBtn.getBoundingClientRect();
+          const clock = nodes()
+            .filter((node) => node.tagName === 'A' || node.tagName === 'BUTTON')
+            .filter((node) => node !== postBtn)
+            .map((node) => ({ node, r: node.getBoundingClientRect() }))
+            .filter(({ r }) => r.width > 16 && r.width < 180 && r.height > 16 && Math.abs(r.top - pr.top) < 24 && r.right <= pr.left + 8)
+            .sort((a, b) => b.r.right - a.r.right)[0];
+          if (clock) {
+            const el = clock.node;
+            if (el.tagName === 'A') {
+              el.addEventListener('click', (event) => event.preventDefault(), { capture: true, once: true });
+            }
+            el.click();
+            opened = true;
+          }
+        }
+        if (!opened) return 'no-scheduled-link';
+        await sleep(800);
+        const dateInput = nodes().find((node) => node.tagName === 'INPUT' && /mm\/dd/i.test(node.getAttribute('placeholder') || ''));
+        if (!dateInput) return 'no-date-input';
+        setInput(dateInput, dateValue);
+        const inputs = nodes().filter((node) => node.tagName === 'INPUT');
+        const timeInput = inputs[inputs.indexOf(dateInput) + 1];
+        if (!timeInput) return 'no-time-input';
+        setInput(timeInput, timeValue);
+        await sleep(400);
+        const option = nodes().find((el) => (el.getAttribute('role') === 'menuitemradio' || el.getAttribute('role') === 'option') && (el.innerText || '').trim() === timeValue);
+        if (option) option.click();
+        await sleep(300);
+        const confirmBtn = nodes().find((node) => node.tagName === 'BUTTON' && (node.innerText || '').trim().toLowerCase() === 'confirm');
+        if (!confirmBtn) return 'no-confirm';
+        confirmBtn.click();
+        let scheduleBtn = null;
+        for (let attempt = 0; attempt < 10 && !scheduleBtn; attempt++) {
+          await sleep(400);
+          scheduleBtn = nodes().find((node) => node.tagName === 'BUTTON' && (node.innerText || '').trim().toLowerCase() === 'schedule');
+        }
+        if (!scheduleBtn) return 'no-schedule-button';
+        scheduleBtn.click();
+        return 'clicked-schedule';
+      }, post.date, normalizedTime);
+      console.log("Schedule flow:", scheduleResult);
       await page.screenshot({ path: `${prefix}_final_draft.png` });
-
-      // Click final Schedule
-      console.log("Clicking final 'Schedule' button...");
-      const clickedScheduleFinal = await clickNativelyShadow(page, (root) => {
-        return Array.from(root.querySelectorAll('button')).find(
-          b => b.innerText && b.innerText.trim() === 'Schedule'
-        );
-      });
-      if (!clickedScheduleFinal) throw new Error("Could not find final 'Schedule' button in composer modal");
-      
+      if (scheduleResult !== 'clicked-schedule') {
+        throw new Error("Schedule flow stopped: " + scheduleResult);
+      }
       console.log("Success! Waiting 6s for scheduling process to complete...");
       await new Promise(r => setTimeout(r, 6000));
+      const toast = await page.evaluate(() => (document.body.innerText || '').includes('Post scheduled'));
+      console.log(toast ? "LinkedIn confirmed: Post scheduled." : "Schedule clicked. Confirmation toast not visible yet.");
       }
 
       let isClosed = await page.evaluate(() => {
@@ -1295,7 +1392,7 @@ Save this prompt to use on your next idea.`
           }
           return null;
         }
-        return !findEl(document.body, '.ql-editor');
+        return !findEl(document.body, '.ql-editor, .ProseMirror');
       });
       if (!isClosed) {
         console.log("Composer still open — dismissing and continuing...");
@@ -1339,7 +1436,7 @@ Save this prompt to use on your next idea.`
             }
             return null;
           }
-          return !findEl(document.body, '.ql-editor');
+          return !findEl(document.body, '.ql-editor, .ProseMirror');
         });
         if (!isClosed) console.warn("Composer may still be open — post may have scheduled anyway.");
       }

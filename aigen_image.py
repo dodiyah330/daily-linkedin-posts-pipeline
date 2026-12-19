@@ -5,6 +5,8 @@ Default model: gemini-3-pro-image. Falls back to gemini-2.5-flash-image on failu
 Returns nonzero on failure."""
 import sys, json, base64, subprocess, urllib.request, os
 
+import utils.transport
+import utils.session
 BASE = os.path.dirname(os.path.abspath(__file__))
 KEY = subprocess.check_output("grep '^GEMINI_API_KEY=' " + os.path.join(BASE, ".env") + " | cut -d'=' -f2",
                               shell=True).decode().strip()
