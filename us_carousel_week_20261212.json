@@ -1,0 +1,145 @@
+{
+  "posts": [
+    {
+      "day": 1,
+      "date": "2026-12-12",
+      "slot": "morning",
+      "time_ist": "7:00 PM",
+      "topic": "Reps walking into US demos cold",
+      "caption": "Your AE is still researching the account while the prospect is already on Zoom.\n\nI built this for a US B2B SaaS team of about 40. SDRs were burning ~15 hours a week across LinkedIn, HubSpot, and the company site. Demos started cold.\n\nNow a Calendly booking enriches the company, drafts 3 talking points, and drops a brief in Slack 10 minutes before the call.\n\n- ~12 hours back per rep, every week\n- Demo-to-close up about 14% in the first month\n- The rep still edits the brief. Nothing sends itself.\n\nComment AUTO if you want 3 ideas for your stack.\n\nPortfolio: https://hitesh-dodiya.netlify.app/\nLinkedIn: https://www.linkedin.com/in/hiteshdodiyaa",
+      "carousel": "us-week-01",
+      "pdf": "/Users/hiteshdodiya/Development/linkedin-automation/daily-linkedin-posts-pipeline/carousel-routine/output/2026-12-12/us-week-01/carousel-20261212.pdf"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-12",
+      "slot": "afternoon",
+      "time_ist": "10:00 PM",
+      "topic": "Stripe failed payments nobody sees",
+      "caption": "A failed renewal should not be a Monday spreadsheet.\n\nOn a US SaaS stack I wired Stripe to Slack. Card fails, a short note is drafted (amount, plan, last good charge), and the AE sees it the same day.\n\n- The customer is still in the product, not already gone\n- Finance stops exporting a failed-payment CSV\n- A person still sends the note. The robot only writes it.\n\nComment AUTO and tell me if this is Stripe, a billing tool, or a spreadsheet.\n\nPortfolio: https://hitesh-dodiya.netlify.app/\nLinkedIn: https://www.linkedin.com/in/hiteshdodiyaa",
+      "carousel": "us-week-02",
+      "pdf": "/Users/hiteshdodiya/Development/linkedin-automation/daily-linkedin-posts-pipeline/carousel-routine/output/2026-12-12/us-week-02/carousel-20261212.pdf"
+    },
+    {
+      "day": 2,
+      "date": "2026-12-13",
+      "slot": "morning",
+      "time_ist": "7:00 PM",
+      "topic": "Signed contract, manual onboarding",
+      "caption": "The deal is won. Then CS spends 45 minutes creating the Slack channel, the tenant, and the welcome email.\n\nI automated that handoff for a US B2B team. Signed DocuSign pulls seats and tier, provisions the account, opens #client-name, and drafts the HubSpot welcome for a human to send.\n\n- 45 minutes down to under 3\n- No wrong plan in 8 weeks after launch\n- CS still approves the welcome. They just stop retyping the contract.\n\nComment AUTO if your new customers wait on a manual setup.\n\nPortfolio: https://hitesh-dodiya.netlify.app/\nLinkedIn: https://www.linkedin.com/in/hiteshdodiyaa",
+      "carousel": "us-week-03",
+      "pdf": "/Users/hiteshdodiya/Development/linkedin-automation/daily-linkedin-posts-pipeline/carousel-routine/output/2026-12-13/us-week-03/carousel-20261213.pdf"
+    },
+    {
+      "day": 2,
+      "date": "2026-12-13",
+      "slot": "afternoon",
+      "time_ist": "10:00 PM",
+      "topic": "Support tickets waiting overnight",
+      "caption": "US customers do not experience your 11-hour first response as \"we'll get to it.\"\n\nA productized SaaS I worked with had 200+ tickets a week and answers living in Notion. Incoming Intercom tickets now get a draft with the right articles. A person approves it in Slack.\n\n- First response: 11 hours down to 47 minutes\n- About 60% of simple tickets need one edit\n- Nobody auto-sends to an angry customer\n\nComment AUTO if your team still copies from a doc.\n\nPortfolio: https://hitesh-dodiya.netlify.app/\nLinkedIn: https://www.linkedin.com/in/hiteshdodiyaa",
+      "carousel": "us-week-04",
+      "pdf": "/Users/hiteshdodiya/Development/linkedin-automation/daily-linkedin-posts-pipeline/carousel-routine/output/2026-12-13/us-week-04/carousel-20261213.pdf"
+    },
+    {
+      "day": 3,
+      "date": "2026-12-14",
+      "slot": "morning",
+      "time_ist": "6:00 PM",
+      "topic": "9 AM ET standup with no numbers",
+      "caption": "If the 9 AM ET standup starts with a scramble for MRR, the meeting is already late.\n\nI built a nightly snapshot for a US product team: Stripe and the database in, five plain bullets and a chart out, posted to Slack before the East Coast is at their desks.\n\n- About 10 hours a week back from manual reporting\n- A spike in churn pages a person, it does not wait for Friday\n- The founder reads it. Engineering stopped being the reporting team.\n\nComment AUTO if your morning still starts in a SQL tab.\n\nPortfolio: https://hitesh-dodiya.netlify.app/\nLinkedIn: https://www.linkedin.com/in/hiteshdodiyaa",
+      "carousel": "us-week-05",
+      "pdf": "/Users/hiteshdodiya/Development/linkedin-automation/daily-linkedin-posts-pipeline/carousel-routine/output/2026-12-14/us-week-05/carousel-20261214.pdf"
+    },
+    {
+      "day": 3,
+      "date": "2026-12-14",
+      "slot": "afternoon",
+      "time_ist": "9:30 PM",
+      "topic": "Zapier breaking on a real US stack",
+      "caption": "Zapier is a good start. It is a bad system of record.\n\nUS Series A teams hit this when HubSpot, Stripe, and Slack all need to agree and someone has to explain a missed event. I replace that knot with a small worker that retries and writes down what it did.\n\n- You can see which step failed\n- A person gets pinged only when it actually needs them\n- SOC 2 questions stop being \"scroll the zap history\"\n\nComment AUTO if no-code is quietly dropping work.\n\nPortfolio: https://hitesh-dodiya.netlify.app/\nLinkedIn: https://www.linkedin.com/in/hiteshdodiyaa",
+      "carousel": "us-week-06",
+      "pdf": "/Users/hiteshdodiya/Development/linkedin-automation/daily-linkedin-posts-pipeline/carousel-routine/output/2026-12-14/us-week-06/carousel-20261214.pdf"
+    },
+    {
+      "day": 4,
+      "date": "2026-12-15",
+      "slot": "morning",
+      "time_ist": "5:30 PM",
+      "topic": "Calendly no-shows with no context",
+      "caption": "A no-show should waste the slot, not the afternoon of research before it.\n\nFor US demo calendars I attach the prep to the booking, not to the hope that someone shows up. Calendly in, a short Slack brief out. If they ghost, the reschedule still has the note.\n\n- Research happens once\n- The AE walks in knowing the company even on a reschedule\n- You stop paying for the same LinkedIn tab three times\n\nComment AUTO if your calendar and your research do not talk.\n\nPortfolio: https://hitesh-dodiya.netlify.app/\nLinkedIn: https://www.linkedin.com/in/hiteshdodiyaa",
+      "carousel": "us-week-07",
+      "pdf": "/Users/hiteshdodiya/Development/linkedin-automation/daily-linkedin-posts-pipeline/carousel-routine/output/2026-12-15/us-week-07/carousel-20261215.pdf"
+    },
+    {
+      "day": 4,
+      "date": "2026-12-15",
+      "slot": "afternoon",
+      "time_ist": "9:30 PM",
+      "topic": "HubSpot notes living in three places",
+      "caption": "If the real story of a US account lives in Slack and the CRM is a graveyard, your forecast is a guess.\n\nI write one note back into HubSpot from the pages a rep already opens: who they are, what the company sells, and the likely pain. The next person does not start from zero.\n\n- One note, not three tabs\n- New AEs inherit context\n- HubSpot stops being the tool you update after the call, if you remember\n\nComment AUTO and tell me which CRM is behind.\n\nPortfolio: https://hitesh-dodiya.netlify.app/\nLinkedIn: https://www.linkedin.com/in/hiteshdodiyaa",
+      "carousel": "us-week-08",
+      "pdf": "/Users/hiteshdodiya/Development/linkedin-automation/daily-linkedin-posts-pipeline/carousel-routine/output/2026-12-15/us-week-08/carousel-20261215.pdf"
+    },
+    {
+      "day": 5,
+      "date": "2026-12-16",
+      "slot": "morning",
+      "time_ist": "6:00 PM",
+      "topic": "Founder still assembling the KPI note",
+      "caption": "The founder should not be the reporting layer.\n\nA US team I work with gets a plain Slack note before 8 AM Eastern: what moved in revenue, what broke in support, and whether churn needs a person today.\n\n- No one builds the update by hand\n- The language is something a non-engineer will read\n- Alerts fire on a threshold, not on a feeling\n\nComment AUTO if the morning update is still you.\n\nPortfolio: https://hitesh-dodiya.netlify.app/\nLinkedIn: https://www.linkedin.com/in/hiteshdodiyaa",
+      "carousel": "us-week-09",
+      "pdf": "/Users/hiteshdodiya/Development/linkedin-automation/daily-linkedin-posts-pipeline/carousel-routine/output/2026-12-16/us-week-09/carousel-20261216.pdf"
+    },
+    {
+      "day": 5,
+      "date": "2026-12-16",
+      "slot": "afternoon",
+      "time_ist": "9:30 PM",
+      "topic": "Wrong plan provisioned for a new logo",
+      "caption": "A fast onboarding that provisions the wrong tier is not fast. It is a support ticket with your logo on it.\n\nAfter a US team kept mistyping seats and plan names, I pulled those fields off the signed contract and created the tenant from that. A person still checks the welcome email.\n\n- Wrong tier: none in the next 8 weeks\n- Setup time under 3 minutes\n- The contract is the source, not a Slack message\n\nComment AUTO if day-one setup still depends on memory.\n\nPortfolio: https://hitesh-dodiya.netlify.app/\nLinkedIn: https://www.linkedin.com/in/hiteshdodiyaa",
+      "carousel": "us-week-10",
+      "pdf": "/Users/hiteshdodiya/Development/linkedin-automation/daily-linkedin-posts-pipeline/carousel-routine/output/2026-12-16/us-week-10/carousel-20261216.pdf"
+    },
+    {
+      "day": 6,
+      "date": "2026-12-17",
+      "slot": "morning",
+      "time_ist": "5:30 PM",
+      "topic": "No audit trail when a US customer asks",
+      "caption": "US buyers ask a simple question: what did your system change, and can you prove it?\n\nZaps do not answer that well. The workers I ship for billing, access, and CRM updates keep a line per step. If it fails, it says where. If it succeeds, you can show it.\n\n- Useful the week a customer disputes a change\n- Useful the week security reviews you\n- A person is still in the loop for anything a customer will read\n\nComment AUTO if your automations have no paper trail.\n\nPortfolio: https://hitesh-dodiya.netlify.app/\nLinkedIn: https://www.linkedin.com/in/hiteshdodiyaa",
+      "carousel": "us-week-11",
+      "pdf": "/Users/hiteshdodiya/Development/linkedin-automation/daily-linkedin-posts-pipeline/carousel-routine/output/2026-12-17/us-week-11/carousel-20261217.pdf"
+    },
+    {
+      "day": 6,
+      "date": "2026-12-17",
+      "slot": "afternoon",
+      "time_ist": "9:30 PM",
+      "topic": "Welcome email written from scratch",
+      "caption": "A welcome email that is copied from the last customer is how the wrong plan name goes out.\n\nFor a US CS team, the draft is built from the signed deal: name, seats, tier. They change a sentence if they want. They do not start from a blank page.\n\n- The customer hears their own plan, not last quarter's\n- CS spends the time on the relationship\n- Nothing sends until a person says so\n\nComment AUTO if onboarding email is still a template you pray is right.\n\nPortfolio: https://hitesh-dodiya.netlify.app/\nLinkedIn: https://www.linkedin.com/in/hiteshdodiyaa",
+      "carousel": "us-week-12",
+      "pdf": "/Users/hiteshdodiya/Development/linkedin-automation/daily-linkedin-posts-pipeline/carousel-routine/output/2026-12-17/us-week-12/carousel-20261217.pdf"
+    },
+    {
+      "day": 7,
+      "date": "2026-12-18",
+      "slot": "morning",
+      "time_ist": "6:30 PM",
+      "topic": "Two build slots for US teams",
+      "caption": "I keep two build slots a month for US teams who are past Zapier and not ready to hire a platform team.\n\nTypical work: demo prep into Slack, failed payments that notify the AE, or a signed contract that sets up the account without retyping.\n\n- Free 15-minute look at the stack first\n- Fixed price once the scope is obvious\n- I do not sell a platform. I wire the tools you already pay for.\n\nComment AUTO if you want to know whether you are one of the two.\n\nPortfolio: https://hitesh-dodiya.netlify.app/\nLinkedIn: https://www.linkedin.com/in/hiteshdodiyaa",
+      "carousel": "us-week-13",
+      "pdf": "/Users/hiteshdodiya/Development/linkedin-automation/daily-linkedin-posts-pipeline/carousel-routine/output/2026-12-18/us-week-13/carousel-20261218.pdf"
+    },
+    {
+      "day": 7,
+      "date": "2026-12-18",
+      "slot": "afternoon",
+      "time_ist": "9:00 PM",
+      "topic": "Tell me your stack",
+      "caption": "If you run a US team, reply with three names: the CRM, the chat tool, and the thing that starts the work.\n\nI will send back 3 automations that fit that list. Not a 20-page audit. If there is nothing worth building, I will say that too.\n\n- HubSpot or Salesforce\n- Slack or Teams\n- Calendly, Stripe, Intercom, DocuSign, or whatever you actually use\n\nComment AUTO and the three tools.\n\nPortfolio: https://hitesh-dodiya.netlify.app/\nLinkedIn: https://www.linkedin.com/in/hiteshdodiyaa",
+      "carousel": "us-week-14",
+      "pdf": "/Users/hiteshdodiya/Development/linkedin-automation/daily-linkedin-posts-pipeline/carousel-routine/output/2026-12-18/us-week-14/carousel-20261218.pdf"
+    }
+  ],
+  "start": "2026-12-12"
+}
